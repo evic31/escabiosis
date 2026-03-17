@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolo Escabiosis — Ivermectina + Permetrina</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #faf9f7; color: #1a1a1a; padding: 1.5rem 1rem 3rem; max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 18px; font-weight: 600; margin-bottom: 4px; color: #1a1a1a; }
+  .subtitle { font-size: 13px; color: #888; margin-bottom: 1.2rem; }
+  .progress-label { font-size: 12px; color: #888; margin-bottom: 6px; }
+  .progress-bar-wrap { background: #e8e6e0; border-radius: 20px; height: 6px; margin-bottom: 1.5rem; }
+  .progress-bar-fill { background: #7F77DD; border-radius: 20px; height: 6px; transition: width 0.3s; }
+  .day-card { background: #fff; border: 1px solid #ebe9e3; border-radius: 14px; padding: 1rem 1.2rem; margin-bottom: 12px; }
+  .day-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .day-badge { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 8px; white-space: nowrap; }
+  .badge-hoy { background: #EEEDFE; color: #3C3489; }
+  .badge-d7 { background: #E1F5EE; color: #085041; }
+  .badge-followup { background: #FAEEDA; color: #633806; }
+  .day-title { font-size: 14px; font-weight: 600; color: #1a1a1a; }
+  .section-note { font-size: 12px; color: #888; margin-bottom: 10px; line-height: 1.6; }
+  .task-row { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f0ede7; cursor: pointer; }
+  .task-row:last-child { border-bottom: none; }
+  .task-row input[type=checkbox] { margin-top: 2px; flex-shrink: 0; width: 16px; height: 16px; cursor: pointer; accent-color: #7F77DD; }
+  .task-text { font-size: 13.5px; color: #1a1a1a; line-height: 1.5; }
+  .task-text.done { text-decoration: line-through; color: #aaa; }
+  .pill-label { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 20px; margin-left: 5px; vertical-align: middle; display: inline-block; }
+  .pill-farm { background: #EEEDFE; color: #3C3489; }
+  .pill-env { background: #E1F5EE; color: #085041; }
+  .pill-ropa { background: #FAEEDA; color: #633806; }
+  .footer-note { font-size: 11px; color: #bbb; text-align: center; margin-top: 2rem; }
+</style>
+</head>
+<body>
+
+<h1>Protocolo Escabiosis</h1>
+<p class="subtitle">Ivermectina oral + Permetrina 5% tópica</p>
+
+<p class="progress-label" id="prog-label">0 de 20 tareas completadas</p>
+<div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-bar" style="width:0%"></div></div>
+
+<div class="day-card">
+  <div class="day-header">
+    <span class="day-badge badge-hoy">Día 1 — Hoy</span>
+    <span class="day-title">Toma inicial + tratamiento ambiental</span>
+  </div>
+  <p class="section-note">Primero ducha, luego permetrina toda la noche, ivermectina con la cena.</p>
+  <div class="task-row" onclick="toggle(this)"><input type="checkbox"><span class="task-text">Ducha completa antes de empezar <span class="pill-label pill-farm">farmacológico</span></span></div>
+  <div class="task-row" onclick="toggle(this)"><input type="checkbox"><span class="task-text">Aplicar permetrina 5% de cuello a pies (pliegues, espacios interdigitales, genitales) <span class="pill-label pill-farm">farmacológico</span></span></div>
+  <div class="task-row" onclick="toggle(this)"><input type="checkbox"><span class="task-text">Dejar actuar 8-12h (noche), luego aclarar <span class="pill-label pill-farm">farmacológico</span></span></div>
+  <div class="task-row" onclick="toggle(this)"><input type="checkbox"><span class="task-text">Tomar ivermectina oral con el estómago lleno (con la cena) <span class="pill-label pill-farm">farmacológico</span></span></div>
+  <div class="task-row" onclick="toggle(this)"><input type="checkbox"><span class="task-text">Lavar a 60°C: sábanas, funda almohada, toallas, ropa interior, pijama <span class="pill-label pill-ropa">ropa</span></span></div>
+  <div class="task-row" onclick="toggle(this)"><input type="checkbox"><span class="task-text">Meter en bolsa cerrada lo que no se pueda lavar (10 días mínimo) <span class="pill-label pill-env">entorno</span></span></div>
+  <div class="task-row" onclick="toggle(this)"><input type="checkbox"><span class="task-text">Aspirar colchón, sofá y alfombras. Ventilar habitación <span class="pill-label pill-env">entorno</span></span></div>
+  <div class="task-row" onclick="toggle(this)"><input type="checkbox"><span class="task-text">Convivientes/pareja: tratar el mismo día <span class="pill-label pill-farm">farmacológico</span></span></div>
+</div>
+
+<div class="day-card">
+  <div class="day-header">
+    <span class="day-badge badge-followup">Días 2-6</span>
+    <span class="day-title">Mantenimiento ambiental</span>
+  </div>
+  <p class="section-note">El picor puede persistir — es reacción inflamatoria, no reinfestación. Es normal.</p>
+  <div class="task-row" onclick="toggle(this)"><input type="checkbox"><span class="task-text">Cambiar ropa de cama y ropa interior cada día <span class="pill-label pill-ropa">ropa</span></span></div>
+  <div class="task-row" onclick="toggle(this)"><input type="checkbox"><span class="task-text">Lavar esa ropa a 60°C o aislar en bolsa si no es posible <span class="pill-label pill-ropa">ropa</span></span></div>
+  <div class="task-row" onclick="toggle(this)"><input type="checkbox"><span class="task-text">Ventilar habitaciones a diario <span class="pill-label pill-env">entorno</span></span></div>
+</div>
+
+<div class="day-card">
+  <div class="day-header">
+    <span class="day-badge badge-d7">Día 7 — Segunda ronda</span>
+    <span class="day-title">Repetir tratamiento completo</span>
+  </div>
+  <p class="section-note">Imprescindible: elimina los ácaros que eclosionaron tras la primera dosis.</p>
+  <div class="task-row" onclick="toggle(this)"><input type="checkbox"><span class="task-text">Aplicar permetrina 5% de nuevo (mismo protocolo, cuello a pies) <span class="pill-label pill-farm">farmacológico</span></span></div>
+  <div class="task-row" onclick="toggle(this)"><input type="checkbox"><span class="task-text">Segunda dosis de ivermectina oral con comida <span class="pill-label pill-farm">farmacológico</span></span></div>
+  <div class="task-row" onclick="toggle(this)"><input type="checkbox"><span class="task-text">Repetir lavado a 60°C de toda la ropa de cama y vestir <span class="pill-label pill-ropa">ropa</span></span></div>
+  <div class="task-row" onclick="toggle(this)"><input type="checkbox"><span class="task-text">Convivientes: segunda dosis también el mismo día <span class="pill-label pill-farm">farmacológico</span></span></div>
+</div>
+
+<div class="day-card">
+  <div class="day-header">
+    <span class="day-badge badge-followup">Semanas 2-4</span>
+    <span class="day-title">Seguimiento</span>
+  </div>
+  <p class="section-note">Si el picor no mejora en 2-3 semanas, consulta con tu médico.</p>
+  <div class="task-row" onclick="toggle(this)"><input type="checkbox"><span class="task-text">Verificar que todos los convivientes han completado ambas dosis</span></div>
+  <div class="task-row" onclick="toggle(this)"><input type="checkbox"><span class="task-text">Consultar a salud laboral antes de reincorporarte al bloque quirúrgico</span></div>
+  <div class="task-row" onclick="toggle(this)"><input type="checkbox"><span class="task-text">Valorar con el médico si el picor persiste más de 3 semanas</span></div>
+</div>
+
+<p class="footer-note">Protocolo basado en guía europea de escabiosis 2017 y recomendaciones semFYC</p>
+
+<script>
+  function toggle(row) {
+    const cb = row.querySelector('input[type=checkbox]');
+    cb.checked = !cb.checked;
+    row.querySelector('.task-text').classList.toggle('done', cb.checked);
+    updateProgress();
+  }
+  function updateProgress() {
+    const all = document.querySelectorAll('.task-row input[type=checkbox]');
+    const done = [...all].filter(c => c.checked).length;
+    const pct = Math.round((done / all.length) * 100);
+    document.getElementById('prog-bar').style.width = pct + '%';
+    document.getElementById('prog-label').textContent = done + ' de ' + all.length + ' tareas completadas';
+  }
+</script>
+</body>
+</html>
